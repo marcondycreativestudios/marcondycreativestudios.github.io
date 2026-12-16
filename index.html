@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcondy Creative Studios | Independent game and software studio, UK</title>
+<meta name="description" content="Marcondy Creative Studios is an independent, solo game and software development studio in the UK. Our first game, Bottom Acre, a cosy farming game that lives on your desktop, is coming Summer 2027.">
+<meta name="theme-color" content="#0B0B0F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marcondy Creative Studios">
+<meta property="og:description" content="Independent game and software studio, UK. Bottom Acre is coming Summer 2027.">
+<meta property="og:image" content="https://marcondycreativestudios.github.io/ba-capsule.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0F; --ink-2:#121218; --ink-3:#1A1A22; --line:rgba(244,241,234,.09);
+  --gold:#E3B341; --gold-hi:#FFE7A0; --gold-lo:#A87A16;
+  --blue:#1FA3FF; --blue-hi:#8AD8FF; --blue-lo:#0B63C4;
+  --paper:#F4F1EA; --muted:rgba(244,241,234,.62);
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --wrap:min(1180px, calc(100% - 48px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.eyebrow{font-family:var(--display);font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:.5rem 0 1.1rem}
+h3{font-size:1.25rem;letter-spacing:-.01em}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.gold{color:var(--gold)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(11,11,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav .brand img{height:40px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:.95rem;text-decoration:none;padding:14px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));color:var(--ink);box-shadow:0 8px 28px -10px rgba(227,179,65,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(227,179,65,.75)}
+.btn-ghost{border:1px solid rgba(244,241,234,.22);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue-hi)}
+.nav .btn{padding:10px 18px;font-size:.88rem}
+.menu-toggle{display:none;background:none;border:0;color:var(--paper);cursor:pointer;padding:8px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 0 80px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(60% 50% at 30% 40%,rgba(31,163,255,.16),transparent 70%),radial-gradient(50% 45% at 72% 60%,rgba(227,179,65,.14),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%)}
+.hero-mark{width:min(260px,52vw);margin:0 auto 34px;filter:drop-shadow(0 30px 60px rgba(31,163,255,.25));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);max-width:15ch;margin:14px auto 22px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--gold-hi),var(--gold) 40%,var(--blue) 75%,var(--blue-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin:0 auto 38px;text-align:center}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue span{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{padding:130px 0}
+
+/* featured game */
+.game{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+.game-banner{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(0,0,0,.8)}
+.game-banner .bg{width:100%;aspect-ratio:3840/1240;object-fit:cover;min-height:280px}
+.game-banner .logo{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(460px,62%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.25))}
+.badge{position:absolute;top:22px;left:22px;background:rgba(11,11,15,.78);backdrop-filter:blur(8px);border:1px solid rgba(227,179,65,.45);color:var(--gold-hi);font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
+.game-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;margin-top:70px;align-items:start}
+.game-intro p+p{margin-top:1rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.facts div{background:var(--ink-2);padding:24px}
+.facts dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.facts dd{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:80px}
+.feature{background:var(--ink-3);border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .3s,border-color .3s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(227,179,65,.35)}
+.feature .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:20px;background:rgba(31,163,255,.12);color:var(--blue-hi)}
+.feature:nth-child(even) .ic{background:rgba(227,179,65,.12);color:var(--gold-hi)}
+.feature h3{margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.96rem}
+
+/* gallery */
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:110px 0 30px;flex-wrap:wrap}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.gallery button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.gallery button img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery button:hover img{transform:scale(1.05)}
+.gallery button::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:.82rem;text-align:left;color:var(--paper);background:linear-gradient(transparent,rgba(11,11,15,.85));opacity:0;transition:opacity .3s}
+.gallery button:hover::after{opacity:1}
+.g-a{grid-column:span 4;grid-row:span 2}.g-b{grid-column:span 2}.g-c{grid-column:span 2}.g-a img{aspect-ratio:auto}
+.g-d,.g-e,.g-f{grid-column:span 2}
+.g-wide{grid-column:span 6}.g-wide img{aspect-ratio:3840/1120!important}
+
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px}
+.service{position:relative;padding:44px;border-radius:24px;background:var(--ink-2);border:1px solid var(--line);overflow:hidden}
+.service::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;top:-140px;filter:blur(30px);opacity:.5}
+.service.s-game::before{background:radial-gradient(circle,rgba(227,179,65,.35),transparent 65%)}
+.service.s-soft::before{background:radial-gradient(circle,rgba(31,163,255,.35),transparent 65%)}
+.service .num{font-family:var(--display);font-size:.85rem;color:var(--muted);letter-spacing:.1em}
+.service h3{font-size:1.9rem;margin:16px 0 14px}
+.service p{color:var(--muted)}
+.service ul{list-style:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.service li{font-size:.84rem;padding:7px 14px;border-radius:999px;border:1px solid rgba(244,241,234,.14)}
+.s-game li{border-color:rgba(227,179,65,.3);color:var(--gold-hi)}
+.s-soft li{border-color:rgba(31,163,255,.3);color:var(--blue-hi)}
+
+/* about */
+.about{background:var(--ink-2);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.about-card{position:relative;aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 35% 35%,rgba(31,163,255,.18),transparent 60%),radial-gradient(circle at 70% 70%,rgba(227,179,65,.16),transparent 60%),var(--ink);border:1px solid var(--line);display:grid;place-items:center}
+.about-card img{width:62%}
+.values{display:grid;gap:22px;margin-top:34px}
+.value{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
+.value b{font-family:var(--display);font-size:1.6rem;color:var(--gold);line-height:1}
+.value h3{font-size:1.08rem;margin-bottom:4px}
+.value p{color:var(--muted);font-size:.96rem}
+
+/* contact */
+.contact{text-align:center;position:relative;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 50% 50%,rgba(227,179,65,.1),transparent 70%)}
+.contact h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:16ch;margin-inline:auto}
+.contact .lede{margin:0 auto 40px}
+.email-link{display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,3vw,1.8rem);text-decoration:none;color:var(--paper);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:40px;word-break:break-all;transition:color .2s}
+.email-link:hover{color:var(--gold-hi)}
+.contact .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:46px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer img{height:30px;width:auto}
+footer p{color:var(--muted);font-size:.86rem}
+footer nav{display:flex;gap:24px}
+footer nav a{color:var(--muted);text-decoration:none;font-size:.86rem}
+footer nav a:hover{color:var(--paper)}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,5,8,.94);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-height:86vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox p{color:var(--muted);text-align:center;margin-top:16px;font-size:.92rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  section{padding:96px 0}
+  .game-intro,.about-grid{grid-template-columns:1fr;gap:44px}
+  .features{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery > *{grid-column:span 1!important;grid-row:auto!important}
+  .gallery .g-a,.gallery .g-wide{grid-column:span 2!important}
+  .about-card{max-width:380px}
+}
+@media (max-width:760px){
+  .nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:rgba(11,11,15,.97);border-bottom:1px solid var(--line);padding:10px 0 22px;display:none}
+  .nav ul.open{display:flex}
+  .nav ul li{width:100%;text-align:center}
+  .nav ul a{display:block;padding:14px}
+  .menu-toggle{display:block}
+  .nav .brand img{height:26px}
+  .features{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .service{padding:32px}
+  .game-banner .logo{top:16%;width:80%}
+  .badge{top:auto;bottom:16px;left:16px;font-size:.7rem;padding:7px 12px}
+  .gallery{grid-template-columns:1fr}
+  .gallery .g-a{grid-column:span 1!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Marcondy Creative Studios, home"><img src="logo-lockup.webp" alt="Marcondy Creative Studios"></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul id="menu">
+      <li><a href="#games">Games</a></li>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#about">Studio</a></li>
+      <li><a class="btn btn-gold" href="#contact">Get in touch</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero-mark" src="mark.svg" alt="" width="260" height="260">
+      <p class="eyebrow">Independent studio &middot; United Kingdom</p>
+      <h1>We build <span class="grad">games and software</span> worth coming back to.</h1>
+      <p class="lede">Marcondy Creative Studios is a solo game and software development studio. Every project is designed, coded and polished by hand, with care for the small details.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#games">Meet Bottom Acre
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Work with the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game" id="games">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Our first game</p>
+        <h2>Bottom Acre</h2>
+        <p class="lede">A cosy idle farming game that lives along the bottom of your desktop, where one family grows, falls in love and hands the farm down while you work.</p>
+      </div>
+
+      <div class="game-banner reveal" style="margin-top:50px">
+        <img class="bg" src="ba-hero.webp" alt="The Bottom Acre farm: a red barn, wheat and corn fields, a tractor, a market stall and a thatched cottage" loading="lazy">
+        <img class="logo" src="ba-logo.webp" alt="Bottom Acre logo" loading="lazy">
+        <span class="badge">Coming Summer 2027</span>
+      </div>
+
+      <div class="game-intro">
+        <div class="reveal">
+          <h3 style="font-size:1.7rem;margin-bottom:18px">Your desktop has a farm.</h3>
+          <p class="lede">Bottom Acre sits in a slim strip above your taskbar while you work, study or play. Plant, harvest and sell with a few clicks, then get on with your day. The tractor, the trucks and the family keep things running, even while you're away.</p>
+          <p class="lede">Grandma hands you the key to her old farm. From one tired field, five generations race the tide to the Saltmarsh Isles, work a narrowboat up through the locks, drive the herd into the mountains and find their way home to a lost estate.</p>
+        </div>
+        <dl class="facts reveal">
+          <div><dt>Genre</dt><dd>Cosy idle farming</dd></div>
+          <div><dt>Release</dt><dd class="gold">Summer 2027</dd></div>
+          <div><dt>Platforms</dt><dd>Windows, macOS, Linux</dd></div>
+          <div><dt>Store</dt><dd>Steam</dd></div>
+          <div><dt>Story</dt><dd>5 generations</dd></div>
+          <div><dt>Languages</dt><dd>17</dd></div>
+        </dl>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.3-4.5 3-4.5s4 2 4 4.5"/></svg></div>
+          <h3>One family, five generations</h3>
+          <p>Fall in love, marry, raise children and pass the key on. Short films mark the big moments of the story.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div>
+          <h3>Five regions, thirty places</h3>
+          <p>Meadows and moors, tidal isles, a canal narrowboat, alpine pastures and a lost estate to restore.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 13h18M8 21h8M12 17v4"/></svg></div>
+          <h3>Made for working days</h3>
+          <p>A built-in focus timer, do-not-disturb for calls, and it steps aside for full-screen apps.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></div>
+          <h3>Light on battery and CPU</h3>
+          <p>Slows right down while you work in another window. A Battery saver keeps laptops cool and quiet.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>A living world</h3>
+          <p>Seasons, weather, tides, day and night, festivals, and a dog or cat to keep you company.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div>
+          <h3>69 Steam achievements</h3>
+          <p>Steam Cloud carries your farm between computers, and the whole story is translated into 17 languages.</p>
+        </article>
+      </div>
+
+      <div class="gallery-head reveal">
+        <div>
+          <p class="eyebrow">Screenshots</p>
+          <h2 style="margin-bottom:0">Life on the farm</h2>
+        </div>
+        <p class="lede" style="max-width:42ch">Click any screenshot to see it full size.</p>
+      </div>
+      <div class="gallery reveal">
+        <button class="g-a" data-cap="Willow Meadow, working away above the taskbar"><img src="shot-willow.webp" alt="Bottom Acre running along the bottom of a desktop" loading="lazy"></button>
+        <button class="g-b" data-cap="Family moments"><img src="shot-family.webp" alt="The family spending time together on the farm" loading="lazy"></button>
+        <button class="g-c" data-cap="The Golden Coast"><img src="shot-coast.webp" alt="The Golden Coast farm" loading="lazy"></button>
+        <button class="g-d" data-cap="The tractor and its attachments"><img src="shot-tractor.webp" alt="The tractor at work in the fields" loading="lazy"></button>
+        <button class="g-e" data-cap="Decorations at night"><img src="shot-night.webp" alt="The farm lit up at night" loading="lazy"></button>
+        <button class="g-f" data-cap="Golden hour"><img src="shot-golden.webp" alt="The farm at golden hour" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">What we do</p>
+        <h2>Games and software, crafted end to end.</h2>
+        <p class="lede">From the first sketch to the final build, every part of a Marcondy project is made in house: design, code, art direction, testing and release.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service s-game reveal">
+          <span class="num">01</span>
+          <h3>Game development</h3>
+          <p>Original games with heart. Cosy, characterful worlds built to be played on your own terms, whether in a spare five minutes or across a whole working day.</p>
+          <ul><li>Game design</li><li>Desktop &amp; PC games</li><li>Steam releases</li><li>Localisation</li><li>3D &amp; 2D art</li></ul>
+        </article>
+        <article class="service s-soft reveal">
+          <span class="num">02</span>
+          <h3>Software development</h3>
+          <p>Desktop and web applications that are fast, light and pleasant to use, built with the same attention to detail as the games.</p>
+          <ul><li>Desktop apps</li><li>Web apps</li><li>Windows, macOS &amp; Linux</li><li>UI &amp; UX design</li><li>Tools &amp; automation</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-card reveal"><img src="mark.svg" alt="The MCS monogram" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow">The studio</p>
+        <h2>Small studio. Big on detail.</h2>
+        <p class="lede">Marcondy Creative Studios is an independent, one-person studio based in the UK. Working solo means every decision, from a character's hat to the battery use on your laptop, gets made with care by the person who will stand behind it.</p>
+        <div class="values">
+          <div class="value"><b>01</b><div><h3>Crafted, not churned</h3><p>Fewer projects, finished properly, and supported after launch.</p></div></div>
+          <div class="value"><b>02</b><div><h3>Respect for your time</h3><p>Games and tools that fit around real life rather than demanding it.</p></div></div>
+          <div class="value"><b>03</b><div><h3>Made for everyone</h3><p>Cross-platform, lightweight and translated so more people can enjoy it.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let's make something <span class="gold">worth playing.</span></h2>
+      <p class="lede">For press, publishing, collaborations, software projects or just to say hello, drop the studio a line.</p>
+      <a class="email-link" href="mailto:MarcondyCreativeStudios@gmail.com">MarcondyCreativeStudios@gmail.com</a>
+      <div class="ctas">
+        <a class="btn btn-gold" href="mailto:MarcondyCreativeStudios@gmail.com?subject=Hello%20Marcondy%20Creative%20Studios">Send an email
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="mailto:MarcondyCreativeStudios@gmail.com?subject=Bottom%20Acre%20updates&amp;body=Please%20let%20me%20know%20when%20Bottom%20Acre%20is%20available%20to%20wishlist.">Get Bottom Acre news</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-lockup.webp" alt="Marcondy Creative Studios">
+    <nav aria-label="Footer"><a href="#games">Games</a><a href="#services">What we do</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+    <p>&copy; <span id="yr">2026</span> Marcondy Creative Studios. Made in the UK.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <figure><img id="lbImg" alt=""><p id="lbCap"></p></figure>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
+  t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');t.setAttribute('aria-expanded',false)})});
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  var lb=document.getElementById('lightbox'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+  document.querySelectorAll('.gallery button').forEach(function(b){
+    b.addEventListener('click',function(){var i=b.querySelector('img');li.src=i.src;li.alt=i.alt;lc.textContent=b.dataset.cap;lb.classList.add('open')});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
